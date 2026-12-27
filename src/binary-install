@@ -3,8 +3,10 @@ use v5.24;
 use warnings;
 
 use App;
+use Config;
 use Darwin::InitObjC;
 
 Darwin::InitObjC::maybe_init();
+$ENV{OS_ACTIVITY_MODE} = "disable" if $^O eq "darwin" && $Config{perlpath} eq "/usr/bin/perl";
 
 App->new->run(@ARGV);

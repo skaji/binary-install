@@ -36,14 +36,13 @@ my $LOG_GO = "\e[1;35mGO!\e[m";
 my $LOG_DONE = "\e[1;35mDONE!\e[m";
 
 sub new ($class) {
-    my $home = (<~>)[0];
+    my $home = <~>;
     my $hostname = hostname();
     my $base_dir = catpath $home, ".binary-install";
     my $cache_dir = catpath $base_dir, "cache";
     my $work_dir = catpath $base_dir, "work";
-    my $jar_dir = catpath $base_dir, "jar";
     my $go_dir = catpath $base_dir, "go";
-    File::Path::mkpath $_ for $base_dir, $cache_dir, $work_dir, $jar_dir, $go_dir;
+    File::Path::mkpath $_ for $base_dir, $cache_dir, $work_dir, $go_dir;
 
     my $os = $^O =~ /linux/i ? "linux" : $^O =~ /darwin/i ? "darwin" : die;
     my $_arch = (POSIX::uname)[4];
@@ -61,7 +60,6 @@ sub new ($class) {
         hostname => $hostname,
         work_dir => $work_dir,
         cache_dir => $cache_dir,
-        jar_dir => $jar_dir,
         go_dir => $go_dir,
         http => HTTP::Tinyish->new(verify_SSL => 1),
         github_release => GitHub::Release->new,
@@ -424,53 +422,13 @@ sub go_install ($self, $spec) {
     $self->run_with_log($name, $GO, "install", $package) or die;
 }
 
-sub github_jar_install ($self, $spec) {
-    my $name = $spec->{name};
-    if (!$JAVA) {
-        $self->log($name, "need java, skip");
-        return;
-    }
-    my ($target, $resolve_fail) = $self->resolve_target($spec->{target});
-    if ($resolve_fail) {
-        $self->log($name, $resolve_fail);
-        return 1;
-    }
-    my $url = $spec->{url};
-    if (-e $target and my $local_version = $self->probe_local_version($target)) {
-        my $latest_tag = $self->{github_release}->get_latest_tag($url);
-        if ($latest_tag =~ /$local_version/) {
-            $self->log($name, "You have $local_version, latest_tag $latest_tag, OK");
-            return 1;
-        }
-        $self->log($name, "You have $local_version, latest_tag $latest_tag, $LOG_GO");
-    } else {
-        $self->log($name, "You don't have one, $LOG_GO");
-    }
-
-    my @release = $self->{github_release}->get_latest_assets($url);
-    my ($release) = grep { /all-deps\.jar$/ } @release;
-    if (!$release) {
-        die "cannot find all-deps.jar in @release";
-    }
-    $self->log($name, "Downloading $release");
-    my $jar_target = catpath $self->{jar_dir}, basename($release);
-    my $res = $self->{http}->mirror($release => $jar_target);
-    die "$res->{status}, $release" if !$res->{success};
-
-    open my $fh, ">", $target or die;
-    say {$fh} qq[#!/bin/bash];
-    say {$fh} qq[exec java -jar $jar_target "\$@"];
-    close $fh;
-    chmod 0755, $target or die;
-}
-
 sub run ($self, $file) {
     die "Usage: binary-install spec.yaml\n" if !$file or !-f $file;
 
     my ($yaml) = YAML::PP->new->load_file($file);
 
     my @task;
-    for my $type (sort keys %$yaml) {
+    for my $type (sort keys $yaml->%*) {
         if (!$self->can("${type}_install")) {
             warn "WARN: unknown type $type, skip\n";
             next;
