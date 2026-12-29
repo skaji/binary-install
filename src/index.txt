@@ -3,12 +3,6 @@
 Darwin::InitObjC v1.0.0 S/SK/SKAJI/Darwin-InitObjC-v1.0.0.tar.gz
 File::pushd 1.016 D/DA/DAGOLDEN/File-pushd-1.016.tar.gz
 File::Which 1.27 P/PL/PLICEASE/File-Which-1.27.tar.gz
-HTTP::Tinyish 0.21 M/MI/MIYAGAWA/HTTP-Tinyish-0.21.tar.gz
-HTTP::Tinyish::Base undef M/MI/MIYAGAWA/HTTP-Tinyish-0.21.tar.gz
-HTTP::Tinyish::Curl undef M/MI/MIYAGAWA/HTTP-Tinyish-0.21.tar.gz
-HTTP::Tinyish::HTTPTiny undef M/MI/MIYAGAWA/HTTP-Tinyish-0.21.tar.gz
-HTTP::Tinyish::LWP undef M/MI/MIYAGAWA/HTTP-Tinyish-0.21.tar.gz
-HTTP::Tinyish::Wget undef M/MI/MIYAGAWA/HTTP-Tinyish-0.21.tar.gz
 IPC::Run3 0.049 R/RJ/RJBS/IPC-Run3-0.049.tar.gz
 JSON::PP 4.19 I/IS/ISHIGAKI/JSON-PP-4.19.tar.gz
 JSON::PP::Boolean 4.19 I/IS/ISHIGAKI/JSON-PP-4.19.tar.gz

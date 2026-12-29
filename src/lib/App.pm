@@ -13,11 +13,12 @@ use File::Temp ();
 use File::Which ();
 use File::pushd qw(pushd);
 use GitHub::Release;
-use HTTP::Tinyish;
+use HTTP::Tiny;
 use IPC::Run3 ();
 use JSON::PP ();
 use POSIX ();
 use Parallel::Pipes::App;
+use Perl::Pure::TLS;
 use Sys::Hostname qw(hostname);
 use YAML::PP;
 
@@ -53,6 +54,8 @@ sub new ($class) {
         aarch64 => "arm64",
     );
     my $arch = $arch{$_arch} or die "unsupported arch: $_arch";
+    my $http = HTTP::Tiny->new(SSL_backend => 'Perl::Pure::TLS', verify_SSL => 1);
+    my $http_no_redirect = HTTP::Tiny->new(SSL_backend => 'Perl::Pure::TLS', verify_SSL => 1, max_redirect => 0);
     bless {
         os => $os,
         arch => $arch,
@@ -61,8 +64,8 @@ sub new ($class) {
         work_dir => $work_dir,
         cache_dir => $cache_dir,
         go_dir => $go_dir,
-        http => HTTP::Tinyish->new(verify_SSL => 1),
-        github_release => GitHub::Release->new,
+        http => $http,
+        github_release => GitHub::Release->new(http => $http, http_no_redirect => $http_no_redirect),
         _workers => {},
     }, $class;
 }
