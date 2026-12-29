@@ -18,7 +18,7 @@ use IPC::Run3 ();
 use JSON::PP ();
 use POSIX ();
 use Parallel::Pipes::App;
-use Perl::Pure::TLS;
+use Perl::Standalone::TLS;
 use Sys::Hostname qw(hostname);
 use YAML::PP;
 
@@ -54,8 +54,8 @@ sub new ($class) {
         aarch64 => "arm64",
     );
     my $arch = $arch{$_arch} or die "unsupported arch: $_arch";
-    my $http = HTTP::Tiny->new(SSL_backend => 'Perl::Pure::TLS', verify_SSL => 1);
-    my $http_no_redirect = HTTP::Tiny->new(SSL_backend => 'Perl::Pure::TLS', verify_SSL => 1, max_redirect => 0);
+    my $http = HTTP::Tiny->new(SSL_backend => 'Perl::Standalone::TLS', verify_SSL => 1);
+    my $http_no_redirect = HTTP::Tiny->new(SSL_backend => 'Perl::Standalone::TLS', verify_SSL => 1, max_redirect => 0);
     bless {
         os => $os,
         arch => $arch,

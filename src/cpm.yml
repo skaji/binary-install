@@ -10,5 +10,5 @@ prereqs:
       IPC::Run3:
       JSON::PP: { version: '4.16' }
       Parallel::Pipes::App:
-      Perl::Pure::TLS: { git: 'https://github.com/skaji/perl-pure-tls.git' }
+      Perl::Standalone::TLS: { git: 'https://github.com/skaji/perl-standalone-tls.git' }
       YAML::PP:
