@@ -6,7 +6,6 @@ prereqs:
       File::Which:
       File::pushd:
       GitHub::Release: { git: 'https://github.com/skaji/perl-github-release.git' }
-      HTTP::Tiny: { git: 'https://github.com/skaji/HTTP-Tiny.git' }
       IPC::Run3:
       JSON::PP: { version: '4.16' }
       Parallel::Pipes::App:
